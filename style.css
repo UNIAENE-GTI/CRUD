@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-image: url('Fundo3.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-color: #e2efda; 
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+
+.container {
+    width: 100%;
+
+    margin-right: 400px; 
+}
+
+.tabela-container {
+    background: #ffffffc7; 
+    border-radius: 25px;
+    padding: 25px;
+  
+    max-height: 80vh; 
+    overflow-y: auto; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    color: #3e4e3e;
+    border-bottom: 2px solid #84a98c;
+    padding: 15px 10px;
+    background: #f8faf6;
+    position: sticky; 
+    top: 0;
+}
+
+td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #c7d5b1;
+}
+
+
+tbody tr:nth-child(even) { background-color: #e2efda99; }
+tbody tr:nth-child(odd) { background-color: #f1f7ec99; }
+
+
+.form-container {
+    position: fixed;
+    right: 40px; 
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 370px;
+    background-color: #7a9151d8;
+    padding: 40px 30px;
+    border-radius: 40px;
+    color: white;
+    box-shadow: 0 15px 35px rgba(30, 223, 78, 0.2);
+    z-index: 10;
+}
+
+.form-container h2 {
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 25px; 
+    border: none;
+    outline: none;
+}
+
+.btn-cadastrar {
+    display: block;          
+    margin: 20px auto 0;      
+    width: 60%;
+    padding: 15px;
+    background-color: #223016;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-cadastrar:hover {
+    background-color: #2d3d1b;
+    transform: scale(1.05);
+}
+
+
+.tabela-container::-webkit-scrollbar {
+    width: 8px;
+}
+.tabela-container::-webkit-scrollbar-thumb {
+    background: #7A9151;
+    border-radius: 10px;
+}
+
+
+@media (max-width: 768px) {
+    
+    body {
+        background-image: url('Fundo2.png');
+        display: block; 
+        padding: 10px;
+        height: auto;
+    }
+
+    .container {
+        margin-right: 0;
+        width: 100%;
+    }
+
+    .tabela-container {
+        height: auto;        
+        max-height: none;   
+        overflow-y: visible; 
+        margin-top: 20px;    
+        padding: 15px;
+        width: 100%;
+    }
+
+  
+    table {
+        display: block;
+        overflow-x: auto; 
+        white-space: nowrap;
+    }
+
+    .form-container {
+        position: relative;  
+        top: 0;
+        right: 0;
+        transform: none;     
+        width: 100%;         
+        margin-bottom: 20px;
+        border-radius: 20px;
+    }
+
+    .form-container h2 {
+        white-space: normal; 
+        text-align: center;
+        font-size: 1.5rem;
+    }
+
+    .btn-cadastrar {
+        width: 100%; 
+    }
+}
+
+.gatinho {
+    position: fixed;  
+    left: 38%;       
+    top: 50%;        
+    transform: translate(-50%, -50%); 
+    z-index: 1;       
+    pointer-events: none; 
+    max-width: 500px;  
+    height: auto;
+}
+
+
+@media (max-width: 1024px) {
+    .gatinho {
+        max-width: 300px;
+        left: 15%;
+    }
+}
+
+@media (max-width: 768px) {
+    .gatinho {
+        display: none; 
+    }
+}
+
