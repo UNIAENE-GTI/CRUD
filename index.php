@@ -28,6 +28,8 @@ $stmt = $pdo->query("SELECT * FROM users ORDER BY id ASC");
  */
 $users = $stmt->fetchAll();
 
+date_default_timezone_set('America/Sao_Paulo');
+
 ?>
 
 <!DOCTYPE html>
@@ -35,99 +37,133 @@ $users = $stmt->fetchAll();
 
 <head>
     <meta charset="UTF-8">
-    <title>CRUD PHP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGA | Aero Glass Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
+<!-- THREE.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 
-<body>
+<!-- VANTA FOG -->
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
 
-    <h1>Cadastro de Alunos</h1>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+    VANTA.FOG({
+        el: "#vanta-bg",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        highlightColor: 0xc1e3e8,
+        midtoneColor: 0x98ff,
+        lowlightColor: 0x2d00ff,
+        baseColor: 0xffebeb,
+        blurFactor: 0.89,
+        speed: 1,
+        zoom: 1
+    });
+});
+</script>
+<body class="aero-theme">
 
-    <!--
-        Formulário responsável por enviar os dados
-        para o arquivo store.php, que fará o cadastro no banco.
-        
-        method="post" é usado para envio de dados de formulário
-        de forma mais apropriada e segura do que GET.
-    -->
-    <form action="store.php" method="post">
-        <p>
-            <label>Nome:</label><br>
-            <input type="text" name="nomecompleto" required>
-        </p>
+    <div id="vanta-bg"></div>
 
-        <p>
-            <label>E-mail:</label><br>
-            <input type="email" name="email" required>
-        </p>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
 
-        <p>
-            <label>Curso:</label><br>
-            <input type="text" name="document" required>
-        </p>
+    <main class="aero-wrapper">
+        <header class="aero-header">
+            <div class="brand">
+                <i class="fas fa-layer-group"></i>
+                <h1>Cadastro <span>Colaboradores</span></h1>
+            </div>
+            <div class="clock-display"><?= date("H:i") ?></div>
+        </header>
 
-        <button type="submit">Cadastrar</button>
-    </form>
+        <div class="aero-grid">
+            <section class="glass-card form-section">
+                <div class="card-header">
+                    <h2>Registrar Aluno</h2>
+                </div>
 
-    <hr>
+                <form action="store.php" method="post" class="aero-form">
+                    <div class="input-container">
+                        <label>Nome Completo:</label>
+                        <input type="text" name="name" placeholder="Digite o nome..." required>
+                    </div>
 
-    <h2>Lista de alunos</h2>
+                    <div class="input-container">
+                        <label>E-mail:</label>
+                        <input type="email" name="email" placeholder="email@exemplo.com" required>
+                    </div>
 
-    <!--
-        Tabela que exibe os alunos cadastrados no banco de dados.
-        O atributo cellpadding adiciona espaçamento interno nas células.
-    -->
-    <table cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>E-mail</th>
-                <th>Curso</th>
-                <th>Cadastrado em</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!--
-                foreach percorre todos os usuários retornados do banco.
-                A cada repetição, a variável $user representa um aluno.
-            -->
-            <?php foreach ($users as $user) : ?>
-                <tr>
-                    <td><?= $user["id"] ?></td>
-                    <td><?= $user["name"] ?></td>
-                    <td><?= $user["email"] ?></td>
-                    <td><?= $user["document"] ?></td>
-                    <td><?= date("d/m/Y H:i", strtotime($user["created_at"])) ?></td>
-                    <td>
-                        <!--
-                            Link para editar o aluno.
-                            O ID é enviado pela URL para que o arquivo edit.php
-                            saiba qual registro deve ser alterado.
-                        -->
-                        <a href="edit.php?id=<?= $user["id"] ?>">Editar</a> |
+                    <div class="input-container">
+                        <label>Função:</label>
+                        <input type="text" name="document" placeholder="Ex: Professor(a)" required>
+                    </div>
 
-                        <!--
-                            Link para excluir o aluno.
-                            O onclick chama uma confirmação em JavaScript
-                            antes de seguir para a exclusão.
-                        -->
-                        <a href="delete.php?id=<?= $user["id"] ?>" onclick="return confirm('Tem certeza que deseja excluir este aluno?')">Excluir</a>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-        <tfoot>
-            <tr>
-                <!--
-                    colspan="6" faz a célula ocupar as 6 colunas da tabela.
-                    count($users) conta quantos alunos existem no array.
-                -->
-                <td colspan="6">Total de alunos: <?= count($users) ?></td>
-            </tr>
-        </tfoot>
-    </table>
+                    <button type="submit" class="btn-aero-primary">
+                        Confirmar Cadastro <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </section>
 
+            <section class="glass-card table-section">
+                <div class="card-header">
+                    <h2>Base de Dados</h2>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="aero-table">
+                        <thead>
+                            <tr>
+                                <th>#ID</th>
+                                <th>Identificação</th>
+                                <th>Contato</th>
+                                <th>Função</th>
+                                <th>Status</th>
+                                <th>Opções</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ($users as $user) : ?>
+                            <tr>
+                                <td><span class="aero-id"><?= $user["id"] ?></span></td>
+                                <td class="strong"><?= $user["name"] ?></td>
+                                <td><?= $user["email"] ?></td>
+                                <td><?= $user["document"] ?></td>
+                                <td>
+                                    <div class="aero-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <?= date("d/m/Y", strtotime($user["created_at"])) ?>
+                                    </div>
+                                </td>
+                                <td class="actions">
+                                    <a href="edit.php?id=<?= $user["id"] ?>" class="aero-action edit" title="Editar">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                    <a href="delete.php?id=<?= $user["id"] ?>" 
+                                       onclick="return confirm('Excluir este registro?')" 
+                                       class="aero-action delete" title="Excluir">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="aero-footer">
+                    <p>Sincronizados: <strong><?= count($users) ?></strong> entradas</p>
+                </div>
+            </section>
+        </div>
+    </main>
 </body>
-
 </html>

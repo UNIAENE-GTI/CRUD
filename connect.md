@@ -31,7 +31,7 @@ Isso segue a ideia do padrão conhecido como **Singleton**, mesmo que aqui estej
 
 ```
 private const HOST = "localhost";
-private const DBNAME = "aula01";
+private const DBNAME = "banco master";
 private const USER = "root";
 private const PASS = "";
 ```
