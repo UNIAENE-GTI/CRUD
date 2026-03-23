@@ -1,0 +1,214 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  color: goldenrod;
+  font-family: 'Cinzel', serif;
+  background: #0a0018;
+}
+
+@font-face {
+    font-family: titulo;
+    src: url('fontes/RomanGridCaps.ttf');
+}
+
+h1 {
+    margin-top: 0;
+  font-size: 6rex;
+  text-align: center !important;
+  font-family: titulo;
+  font-weight: 100;
+  margin-top: 20px;
+  text-shadow: 0 0 30px #ae06b4;
+}
+
+h2 {
+  margin: 30px 0 10px;
+  font-size: 2rem;
+  opacity: 0.9;
+  font-family: titulo;
+  font-weight: 100;
+  text-align: center !important;
+  text-shadow: 0 0 20px #640d9e;
+}
+
+:root {
+  --bg-dark: #0a0018;
+  --dark-gold: #996b15;
+  --gold: #d4af37;
+  --gold-soft: #ffdd3f;
+  --text: #f5f5dc;
+  --glass: rgba(255, 255, 255, 0.05);
+}
+
+form {
+  background: rgba(5, 0, 10, 0.8);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 20px;
+  width: 300px;
+
+  backdrop-filter: blur(2px); /* controla o desfoque */
+
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+  
+  margin: 20px auto;
+}
+
+input {
+  width: 95%;
+  padding: 8px;
+  background: rgba(5, 0, 10, 0.5); /* semi-transparente escuro */
+  border: 1px solid var(--dark-gold);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus {
+  box-shadow: 0 0 10px var(--gold-soft);
+}
+
+button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--gold);
+  color: black;
+}
+
+/*______TABELA______*/
+/*TABELA*/
+table {
+  width: 80%; /* 🔥 AQUI você controla o tamanho */
+  margin: 20px auto; /* 🔥 centraliza a tabela */
+
+  border-collapse: collapse;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--gold);
+}
+/*CABEÇALHO*/
+th {
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 10px;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+/*LINHAS*/
+td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+}
+tr:hover {
+  background: rgba(212,175,55,0.05);
+}
+
+a {
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+a:hover {
+  text-shadow: 0 0 5px var(--gold);
+}
+
+/* Container do conteúdo */
+.main-container {
+  position: relative;  /* órbitas ficam relativas a este bloco */
+  z-index: 2;          /* conteúdo acima das órbitas */
+}
+
+/* Órbitas */
+.orbits {
+  position: absolute; /* ou fixed se quiser que fique sempre visível ao rolar a página */
+  top: 0;             /* canto superior */
+  left: 0;            /* canto esquerdo */
+  pointer-events: none;
+  z-index: 1;         /* atrás do conteúdo */
+}
+
+/* Cada órbita */
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 0Spx solid rgba(212,175,55,0.25); /* espessura e brilho */
+  animation: rotate linear infinite;
+}
+
+/* Tamanho e velocidade das órbitas (ajuste aqui) */
+.orbit1 { width: 150px; height: 150px; animation-duration: 10s; }
+.orbit2 { width: 350px; height: 350px; animation-duration: 20s; }
+.orbit3 { width: 400px; height: 400px; animation-duration: 30s; }
+.orbit4 { width: 650px; height: 650px; animation-duration: 40s; }
+
+/* Planetas */
+.planet {
+  width: 12px;
+  height: 12px;
+  background: #ffdd3f;
+  border-radius: 50%;
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px #ffdd3f;
+}
+
+/* Planetas diferentes por órbita (opcional) */
+.orbit2 .planet { background: #ffffff; box-shadow: 0 0 8px #ffffff; }
+.orbit3 .planet { background: #d4af37; }
+.orbit3 .planet { background: #f0b3e0; box-shadow: 0 0 8px #ffffff; }
+.orbit3 .planet { background: #d4af37; }
+
+/* Animação de rotação */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1; /* joga o fundo pra trás */
+}
+
+.cursor {
+  width: 10px;
+  height: 10px;
+  background: rgb(255, 252, 92);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: 
+    width 0.2s ease,
+    height 0.2s ease,
+    opacity 0.3s ease,
+    transform 0.2s ease;
+  z-index: 9999;
+}
+
+/* Quando passa no título */
+.cursor.active {
+  width: 40px;
+  height: 40px;
+  mix-blend-mode: difference;
+}
+
+/* Quando sai da página */
+.cursor.hidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+}
+
+#vanta-bg {
+  width: 100%;
+  min-height: 100vh;
+}

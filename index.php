@@ -34,12 +34,22 @@ $users = $stmt->fetchAll();
 <html lang="pt-br">
 
 <head>
+    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <title>CRUD PHP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body id="vanta-bg">
+    <!-- Órbitas no canto superior esquerdo -->
+    <div class="orbits">
+        <div class="orbit orbit1"><div class="planet"></div></div>
+        <div class="orbit orbit2"><div class="planet"></div></div>
+        <div class="orbit orbit3"><div class="planet"></div></div>
+        <div class="orbit orbit4"><div class="planet"></div></div>
+    </div>
 
+    <!-- Conteúdo principal -->
     <h1>Cadastro de Alunos</h1>
 
     <!--
@@ -52,7 +62,7 @@ $users = $stmt->fetchAll();
     <form action="store.php" method="post">
         <p>
             <label>Nome:</label><br>
-            <input type="text" name="nomecompleto" required>
+            <input type="text" name="name" required>
         </p>
 
         <p>
@@ -68,7 +78,6 @@ $users = $stmt->fetchAll();
         <button type="submit">Cadastrar</button>
     </form>
 
-    <hr>
 
     <h2>Lista de alunos</h2>
 
@@ -127,6 +136,34 @@ $users = $stmt->fetchAll();
             </tr>
         </tfoot>
     </table>
+    
+
+
+    <!-- AQUI entra o Vanta -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+    <script>
+VANTA.NET({
+  el: "#vanta-bg", // MUITO IMPORTANTE mudar isso
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  color: 0xffdd3f,
+  backgroundColor: 0x0a0018,
+  points: 13.00,
+  maxDistance: 12.00,
+  spacing: 16.00
+})
+</script>
+
+<div class="cursor"></div>
+
+<script src="cursor.js"></script>
 
 </body>
 
