@@ -1,30 +1,47 @@
 <?php
 
-/**
- * Inclui o arquivo de conexão com o banco de dados.
- */
+<<<<<<< HEAD
 require __DIR__ . "/connect.php";
 
-/**
- * Captura os dados enviados pelo formulário via método POST.
- *
- * O operador ?? "" garante que, se o índice não existir,
- * seja usado uma string vazia como valor padrão.
- *
- * trim() remove espaços em branco no início e no fim.
- */
+=======
+
 $name = trim($_POST["name"] ?? "");
 $email = trim($_POST["email"] ?? "");
 $document = trim($_POST["document"] ?? "");
 
+<<<<<<< HEAD
+=======
 /**
  * Validação básica:
  * se qualquer campo estiver vazio, a execução é interrompida.
  */
+>>>>>>> 4e9339113163cc35dc37de6769f47e0a188ef372
 if ($name === "" || $email === "" || $document === "") {
     die("Preencha todos os campos.");
 }
 
+<<<<<<< HEAD
+try {
+    $pdo = Connect::getInstance();
+
+    $stmt = $pdo->prepare("
+        INSERT INTO users (name, email, document)
+        VALUES (:name, :email, :document)
+    ");
+
+    $stmt->execute([
+        ":name" => $name,
+        ":email" => $email,
+        ":document" => $document
+    ]);
+
+    header("Location: index.php");
+    exit;
+
+} catch (PDOException $e) {
+    echo "ERRO: " . $e->getMessage();
+}
+=======
 /**
  * Obtém a conexão com o banco.
  */
@@ -60,3 +77,4 @@ header("Location: index.php");
  * Encerra a execução do script após o redirecionamento.
  */
 exit;
+>>>>>>> 4e9339113163cc35dc37de6769f47e0a188ef372
