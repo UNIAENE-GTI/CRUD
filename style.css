@@ -1,0 +1,142 @@
+/*Reset básico*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*Fundo*/
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #f0f0ff;
+    background: radial-gradient(circle at bottom, #1a1b4b 0%, #050510 80%);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/*Estrelas*/
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: transparent url("https://www.transparenttextures.com/patterns/stardust.png");
+    animation: estrelas 120s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes estrelas {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(-500px, -500px);
+    }
+}
+
+/*Títulos*/
+h1, h2 {
+    text-align: center;
+    margin: 30px 0;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #9a9aff;
+}
+
+/*Formulário*/
+form {
+    background: rgba(30, 30, 70, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    margin: 20px auto;
+    width: 320px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(120, 120, 255, 0.25);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/*Inputs*/
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    box-shadow: 0 0 12px #7a7aff;
+}
+
+/*Botão*/
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #6a5cff, #00c3ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #7a7aff;
+}
+
+/*Tabela*/
+table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: rgba(30, 30, 70, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/*Cabeçalho*/
+thead {
+    background: rgba(106, 92, 255, 0.5);
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+/*Linhas*/
+tbody tr {
+    transition: 0.3s;
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,0.08);
+    transform: scale(1.01);
+}
+
+/*Links*/
+a {
+    color: #9abaff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 6px #7a7aff;
+}
+
+/*Rodapé*/
+tfoot {
+    background: rgba(0,0,0,0.4);
+    font-weight: bold;
+    
+}
