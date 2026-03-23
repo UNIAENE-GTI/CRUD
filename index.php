@@ -1,32 +1,19 @@
 <?php
 
 /**
- * Inclui o arquivo de conexão com o banco de dados.
- *
- * __DIR__ retorna o diretório atual do arquivo,
- * o que evita problemas de caminho relativo.
+ * Carrega a conexão com o banco de dados.
  */
 require __DIR__ . "/connect.php";
 
 /**
- * Obtém a instância da conexão com o banco.
- * Esse método foi definido na classe Connect.
+ * Obtém a conexão com o banco.
  */
 $pdo = Connect::getInstance();
 
 /**
- * Executa uma consulta SQL para buscar todos os usuários
- * da tabela "users", ordenando pelo campo "id" em ordem crescente.
- *
- * query() é usado quando não há parâmetros dinâmicos.
+ * Verifica se o cadastro foi realizado com sucesso.
  */
-$stmt = $pdo->query("SELECT * FROM users ORDER BY id ASC");
-
-/**
- * fetchAll() busca todos os registros retornados pela consulta
- * e os armazena em um array.
- */
-$users = $stmt->fetchAll();
+$success = filter_input(INPUT_GET, "success", FILTER_VALIDATE_INT);
 
 ?>
 
@@ -35,99 +22,49 @@ $users = $stmt->fetchAll();
 
 <head>
     <meta charset="UTF-8">
-    <title>CRUD PHP</title>
+    <title>Cadastro de Alunos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>Cadastro de Alunos</h1>
+    <div class="container mt-5">
 
-    <!--
-        Formulário responsável por enviar os dados
-        para o arquivo store.php, que fará o cadastro no banco.
-        
-        method="post" é usado para envio de dados de formulário
-        de forma mais apropriada e segura do que GET.
-    -->
-    <form action="store.php" method="post">
-        <p>
-            <label>Nome:</label><br>
-            <input type="text" name="nomecompleto" required>
-        </p>
+        <h1 class="mb-4">Cadastro de Alunos</h1>
 
-        <p>
-            <label>E-mail:</label><br>
-            <input type="email" name="email" required>
-        </p>
+        <div class="card p-4 shadow-sm">
 
-        <p>
-            <label>Curso:</label><br>
-            <input type="text" name="document" required>
-        </p>
+            <!-- Formulário de cadastro de alunos -->
+            <form action="store.php" method="post">
+                <p>
+                    <label for="name">Nome:</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </p>
 
-        <button type="submit">Cadastrar</button>
-    </form>
+                <p>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </p>
 
-    <hr>
+                <p>
+                    <label for="document">Curso:</label>
+                    <input type="text" id="document" name="document" class="form-control" required>
+                </p>
 
-    <h2>Lista de alunos</h2>
+                <button type="submit" class="btn btn-primary mt-3">Cadastrar</button>
 
-    <!--
-        Tabela que exibe os alunos cadastrados no banco de dados.
-        O atributo cellpadding adiciona espaçamento interno nas células.
-    -->
-    <table cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>E-mail</th>
-                <th>Curso</th>
-                <th>Cadastrado em</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!--
-                foreach percorre todos os usuários retornados do banco.
-                A cada repetição, a variável $user representa um aluno.
-            -->
-            <?php foreach ($users as $user) : ?>
-                <tr>
-                    <td><?= $user["id"] ?></td>
-                    <td><?= $user["name"] ?></td>
-                    <td><?= $user["email"] ?></td>
-                    <td><?= $user["document"] ?></td>
-                    <td><?= date("d/m/Y H:i", strtotime($user["created_at"])) ?></td>
-                    <td>
-                        <!--
-                            Link para editar o aluno.
-                            O ID é enviado pela URL para que o arquivo edit.php
-                            saiba qual registro deve ser alterado.
-                        -->
-                        <a href="edit.php?id=<?= $user["id"] ?>">Editar</a> |
-
-                        <!--
-                            Link para excluir o aluno.
-                            O onclick chama uma confirmação em JavaScript
-                            antes de seguir para a exclusão.
-                        -->
-                        <a href="delete.php?id=<?= $user["id"] ?>" onclick="return confirm('Tem certeza que deseja excluir este aluno?')">Excluir</a>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-        <tfoot>
-            <tr>
-                <!--
-                    colspan="6" faz a célula ocupar as 6 colunas da tabela.
-                    count($users) conta quantos alunos existem no array.
-                -->
-                <td colspan="6">Total de alunos: <?= count($users) ?></td>
-            </tr>
-        </tfoot>
-    </table>
-
+                <!-- Link para acessar a listagem de alunos -->
+                <div class="text-end mt-3">
+                    <a href="lista.php" class="btn btn-lista">Ir para lista de alunos cadastrados</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <?php if ($success) : ?>
+        <script>
+            alert("Cadastro realizado com sucesso!");
+        </script>
+<?php endif; ?>
 </body>
-
 </html>
