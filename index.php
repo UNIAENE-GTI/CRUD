@@ -29,105 +29,95 @@ $stmt = $pdo->query("SELECT * FROM users ORDER BY id ASC");
 $users = $stmt->fetchAll();
 
 ?>
-
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>CRUD PHP</title>
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Usuários</title>
 
+  <!-- CSS principal do projeto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
 
-    <h1>Cadastro de Alunos</h1>
+  <div class="container">
 
-    <!--
-        Formulário responsável por enviar os dados
-        para o arquivo store.php, que fará o cadastro no banco.
-        
-        method="post" é usado para envio de dados de formulário
-        de forma mais apropriada e segura do que GET.
-    -->
-    <form action="store.php" method="post">
-        <p>
-            <label>Nome:</label><br>
-            <input type="text" name="nomecompleto" required>
+    <!-- TOPO DA PÁGINA -->
+    <div class="topbar">
+      <div>
+        <h1>Formulário para missões de voluntariado</h1>
+        <p>Preencha o formulário abaixo para registrar seu interesse em fazer missões voluntárias.</p>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Botão para ir para a nova página da tabela -->
+        <a href="login_admin.php" class="btn btn-secondary">Ver Inscritos</a>
+      </div>
+    </div>
+
+    <!-- CARD DO FORMULÁRIO -->
+    <div class="card">
+      <h2 class="form-title">Preencha os campos abaixo:</h2>
+
+      <!--
+        IMPORTANTE:
+        Mantivemos o action para store.php
+        e o método POST da estrutura base
+      -->
+      <form action="store.php" method="POST">
+
+        <!-- CAMPO NOME -->
+        <div class="form-group">
+          <label for="name">Nome completo</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            placeholder="Digite o seu nome completo"
+            required
+          >
+        </div>
+
+        <!-- CAMPO E-MAIL -->
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="Digite o seu e-mail"
+            required
+          >
+        </div>
+
+        <!-- CAMPO DOCUMENTO -->
+        <div class="form-group">
+          <label for="document">Curso e Período</label>
+          <input 
+            type="text" 
+            id="document" 
+            name="document" 
+            placeholder="Digite o seu curso e período"
+            required
+          >
+        </div>
+
+        <!-- BOTÃO DE CADASTRO -->
+        <button type="submit" class="btn btn-primary">Cadastrar Usuário</button>
+
+        <p class="helper-text">
+          Assim que enviar aguarde que iremos contata-lo.
         </p>
+      </form>
+    </div>
 
-        <p>
-            <label>E-mail:</label><br>
-            <input type="email" name="email" required>
-        </p>
-
-        <p>
-            <label>Curso:</label><br>
-            <input type="text" name="document" required>
-        </p>
-
-        <button type="submit">Cadastrar</button>
-    </form>
-
-    <hr>
-
-    <h2>Lista de alunos</h2>
-
-    <!--
-        Tabela que exibe os alunos cadastrados no banco de dados.
-        O atributo cellpadding adiciona espaçamento interno nas células.
-    -->
-    <table cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>E-mail</th>
-                <th>Curso</th>
-                <th>Cadastrado em</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!--
-                foreach percorre todos os usuários retornados do banco.
-                A cada repetição, a variável $user representa um aluno.
-            -->
-            <?php foreach ($users as $user) : ?>
-                <tr>
-                    <td><?= $user["id"] ?></td>
-                    <td><?= $user["name"] ?></td>
-                    <td><?= $user["email"] ?></td>
-                    <td><?= $user["document"] ?></td>
-                    <td><?= date("d/m/Y H:i", strtotime($user["created_at"])) ?></td>
-                    <td>
-                        <!--
-                            Link para editar o aluno.
-                            O ID é enviado pela URL para que o arquivo edit.php
-                            saiba qual registro deve ser alterado.
-                        -->
-                        <a href="edit.php?id=<?= $user["id"] ?>">Editar</a> |
-
-                        <!--
-                            Link para excluir o aluno.
-                            O onclick chama uma confirmação em JavaScript
-                            antes de seguir para a exclusão.
-                        -->
-                        <a href="delete.php?id=<?= $user["id"] ?>" onclick="return confirm('Tem certeza que deseja excluir este aluno?')">Excluir</a>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-        <tfoot>
-            <tr>
-                <!--
-                    colspan="6" faz a célula ocupar as 6 colunas da tabela.
-                    count($users) conta quantos alunos existem no array.
-                -->
-                <td colspan="6">Total de alunos: <?= count($users) ?></td>
-            </tr>
-        </tfoot>
-    </table>
+    <p class="footer-note">Cadastro para saber quantos interessados em fazer missões voluntárias</p>
+  </div>
 
 </body>
-
 </html>

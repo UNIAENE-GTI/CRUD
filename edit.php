@@ -1,53 +1,22 @@
 <?php
-
-/**
- * Inclui o arquivo de conexão com o banco de dados.
- */
 require __DIR__ . "/connect.php";
 
-/**
- * Captura o parâmetro "id" enviado pela URL
- * e valida se ele é um número inteiro válido.
- *
- * Exemplo de URL:
- * edit.php?id=3
- */
+// Valida o ID
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
-/**
- * Se o ID não for válido, o script é interrompido.
- */
 if (!$id) {
     die("ID inválido.");
 }
 
-/**
- * Obtém a conexão com o banco de dados.
- */
+// Usa sua classe Connect (mantido igual)
 $pdo = Connect::getInstance();
 
-/**
- * Prepara a consulta SQL para buscar apenas um usuário
- * com o ID informado.
- *
- * LIMIT 1 reforça que apenas um registro será retornado.
- */
+// Busca o usuário
 $stmt = $pdo->prepare("SELECT * FROM users WHERE id = :id LIMIT 1");
-
-/**
- * Executa a consulta, passando o valor do ID.
- */
 $stmt->execute([":id" => $id]);
 
-/**
- * Busca o primeiro registro encontrado.
- * Como o ID é único, esperamos apenas um usuário.
- */
 $user = $stmt->fetch();
 
-/**
- * Se nenhum aluno for encontrado, interrompe a execução.
- */
 if (!$user) {
     die("Aluno não encontrado.");
 }
@@ -55,48 +24,66 @@ if (!$user) {
 
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <title>Editar aluno</title>
+
+    <!-- NOVO: CSS -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>Editar aluno</h1>
+<div class="container">
 
-    <!--
-        Formulário responsável por enviar os dados atualizados
-        para o arquivo update.php.
-    -->
-    <form action="update.php" method="post">
-        <!--
-            Campo oculto que envia o ID do aluno.
-            Ele é necessário para que o update.php saiba
-            qual registro deve ser atualizado.
-        -->
-        <input type="hidden" name="id" value="<?= $user["id"] ?>">
+    <!-- TOPO -->
+    <div class="topbar">
+        <div>
+            <h1>Editar aluno</h1>
+            <p>Atualize as informações do cadastro</p>
+        </div>
 
-        <p>
-            <label>Nome:</label><br>
-            <input type="text" name="name" value="<?= htmlspecialchars($user["name"]) ?>" required>
-        </p>
+        <div class="nav-actions">
+            <a href="list.php" class="btn btn-secondary">Voltar</a>
+        </div>
+    </div>
 
-        <p>
-            <label>E-mail:</label><br>
-            <input type="email" name="email" value="<?= htmlspecialchars($user["email"]) ?>" required>
-        </p>
+    <!-- CARD -->
+    <div class="card">
+        <h2 class="form-title">Formulário de edição</h2>
 
-        <p>
-            <label>Curso:</label><br>
-            <input type="text" name="document" value="<?= htmlspecialchars($user["document"]) ?>" required>
-        </p>
+        <form action="update.php" method="post">
 
-        <button type="submit">Atualizar</button>
-    </form>
+            <!-- ID oculto (NÃO MEXER) -->
+            <input type="hidden" name="id" value="<?= $user["id"] ?>">
 
-    <p><a href="index.php">Voltar</a></p>
+            <!-- NOME -->
+            <div class="form-group">
+                <label>Nome</label>
+                <input type="text" name="name" value="<?= htmlspecialchars($user["name"]) ?>" required>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" name="email" value="<?= htmlspecialchars($user["email"]) ?>" required>
+            </div>
+
+            <!-- DOCUMENTO -->
+            <div class="form-group">
+                <label>Curso</label>
+                <input type="text" name="document" value="<?= htmlspecialchars($user["document"]) ?>" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">Atualizar</button>
+        </form>
+    </div>
+
+</div>
 
 </body>
-
 </html>
